@@ -24,6 +24,9 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 
+[project.scripts]
+docsguard = "docsguard.__main__:main"
+
 [project.urls]
 Source = "https://github.com/keyfire/docsguard"
 

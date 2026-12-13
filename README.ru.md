@@ -67,6 +67,22 @@ def check_annotations():
 raise SystemExit(run([check_annotations, check_tools, check_environment]))
 ```
 
+Когда сторож репозитория лежит в `scripts/check_docs.py`, его можно запускать и через
+консольную команду:
+
+```
+docsguard
+docsguard check
+python -m docsguard check --root path/to/repo -- --quiet
+```
+
+`docsguard` (или `python -m docsguard`, с необязательной подкомандой `check` или без неё)
+ищет `scripts/check_docs.py` вверх от текущего каталога и останавливается на `.git` или
+`pyproject.toml`, чтобы не выйти в чужой родительский каталог. Флаг `--root <dir>` задаёт
+корень репозитория явно, `--version` и `-h`/`--help` выводят версию и справку, а остальные
+флаги и аргументы после `--` передаются напрямую в `scripts/check_docs.py`. Команда возвращает
+код возврата скрипта либо `2` с диагностикой в `stderr`, если `scripts/check_docs.py` не найден.
+
 ## Что внутри
 
 - **`Layout`** хранит позиции одного репозитория: корень, каталог документации, конфигурацию

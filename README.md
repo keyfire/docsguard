@@ -67,6 +67,23 @@ def check_annotations():
 raise SystemExit(run([check_annotations, check_tools, check_environment]))
 ```
 
+Once a repository keeps its guard at `scripts/check_docs.py`, it can also be run through the
+command-line entry point:
+
+```
+docsguard
+docsguard check
+python -m docsguard check --root path/to/repo -- --quiet
+```
+
+`docsguard` (or `python -m docsguard`, with or without the optional `check` subcommand) walks
+upward from the current directory to locate `scripts/check_docs.py`, stopping at `.git` or
+`pyproject.toml` so it never escapes into an unrelated parent folder. Pass `--root <dir>` to
+point at a specific repository root, `--version` or `-h`/`--help` for package info, and any
+additional flags (or arguments after `--`) to forward them to `scripts/check_docs.py`. The
+command returns the script's exit code, or `2` with a diagnostic on `stderr` if no
+`scripts/check_docs.py` is found.
+
 ## What is in it
 
 - **`Layout`** holds the positions of one repository: root, docs folder, site config, manifest.
